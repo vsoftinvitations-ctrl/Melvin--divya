@@ -48,17 +48,17 @@ const W = {
     "This is the Lord's doing and it is marvellous in our eyes.",
     "Our love began as a story, and today we make a promise to turn it into forever."
   ],
-  invite: 'We cordially request your esteemed presence and prayers, along with your family, on the glorious occasion of <span style="white-space:nowrap">Melvin &amp; Divya</span>',
+  invite: 'We cordially request your esteemed presence and prayers on the blessed occasion of the Holy Matrimony of <span style="white-space:nowrap">Melvin &amp; Divya.</span>',
   families: [
     {
-      title: "Groom's Parents",
-      names: "Mr. Saji M. Jacob &<br>Mrs. Mariamma Verghis",
-      lines: ["Mozhacherry House", "Muttar, Alleppey"]
+      title: "Groom",
+      names: "Mr. Melvin Jacob Cherian",
+      lines: ["S/o. Saji M. Jacob &amp; Mariamma Verghis", "Mozhacherry House", "Muttar, Alleppey"]
     },
     {
-      title: "Bride's Parents",
-      names: "Mr. Thomas Varghese &<br>Mrs. Sunu Thomas",
-      lines: ["Muthuthottathil House", "Bethany Road, Thiruvalla"]
+      title: "Bride",
+      names: "Ms. Divya Mariya Thomas",
+      lines: ["D/o. Thomas Varghese &amp; Sunu Thomas", "Muthuthottathil House", "Bethany Road, Thiruvalla"]
     }
   ],
   complimentsTitle: "Sharing Happiness",
@@ -86,7 +86,7 @@ document.getElementById('app').innerHTML = `
 
 <section id="intro">
   <div class="cover r">
-<img class="cover-slide active" src="${PHOTOS.hero}" alt="${W.short}" width="736" height="1261" decoding="async" fetchpriority="high">
+<img class="cover-slide active" src="${PHOTOS.hero}" alt="${W.short}" width="736" height="1101" decoding="async" fetchpriority="high">
   </div>
   <div class="wrap">
 <p class="label r">Together with their families</p>
@@ -175,7 +175,7 @@ ${eventCard(W.engagement)}
 </div></section>
 
 <section class="sec-blush"><div class="wrap" style="max-width:900px">
-  <p class="label r">With the blessings of our families</p>
+  <p class="label r">Happy Couple</p>
   <div class="fam">
 ${W.families[0] ? fam(W.families[0]) : ''}
 <div class="sep line-x"></div>
