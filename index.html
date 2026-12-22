@@ -1101,8 +1101,16 @@
     }
 
     .wish-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(220, 201, 160, 0.28);
+      position: relative;
+      overflow: hidden;
+      background-color: #260509;
+      background-image:
+        linear-gradient(180deg, rgba(38, 5, 9, 0.52) 0%, rgba(38, 5, 9, 0.74) 45%, rgba(28, 3, 6, 0.86) 100%),
+        url('/image.png');
+      background-position: center 8%;
+      background-size: cover;
+      background-repeat: no-repeat;
+      border: 1px solid rgba(220, 201, 160, 0.34);
       border-top: 2px solid var(--gold-soft);
       border-radius: 10px;
       padding: clamp(26px, 5vw, 38px) clamp(20px, 4.5vw, 32px);
@@ -1110,7 +1118,8 @@
       flex-direction: column;
       justify-content: space-between;
       text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     }
 
     .wish-role {
