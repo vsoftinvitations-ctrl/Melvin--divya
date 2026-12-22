@@ -41,28 +41,48 @@ const W = {
   },
   tagline: "A celebration of love, family & togetherness",
   verse: {
-    text: "This is the Lord's doing and it is marvellous in our eyes.",
+    text: "This is the LORD's doing; and it is marvellous in our eyes.",
     ref: "Psalms 118:23"
   },
   quotes: [
-    "This is the Lord's doing and it is marvellous in our eyes.",
+    "This is the LORD's doing; and it is marvellous in our eyes.",
     "Our love began as a story, and today we make a promise to turn it into forever."
   ],
   invite: 'We cordially request your esteemed presence and prayers on the blessed occasion of the Holy Matrimony of <span style="white-space:nowrap">Melvin &amp; Divya.</span>',
   families: [
     {
-      title: "Groom",
-      names: "Mr. Melvin Jacob Cherian",
-      lines: ["S/o. Saji M. Jacob &amp; Mariamma Verghis", "Mozhacherry House", "Muttar, Alleppey"]
+      title: "The Groom",
+      names: "Melvin Jacob Cherian",
+      lines: ["S/o Mr. Saji M. Jacob &amp; Mrs. Mariamma Verghis", "Mozhacherry House", "Muttar, Alleppey"]
     },
     {
-      title: "Bride",
-      names: "Ms. Divya Mariya Thomas",
-      lines: ["D/o. Thomas Varghese &amp; Sunu Thomas", "Muthuthottathil House", "Bethany Road, Thiruvalla"]
+      title: "The Bride",
+      names: "Divya Mariya Thomas",
+      lines: ["D/o Mr. Thomas Varghese &amp; Mrs. Sunu Thomas", "Muthuthottathil House", "Bethany Road, Thiruvalla"]
     }
   ],
   complimentsTitle: "Sharing Happiness",
   compliments: ["Noel Varghese Jacob"],
+  wishes: [
+    {
+      role: "Bride's Sister",
+      author: "DIYA ELSA THOMAS",
+      paragraphs: [
+        "“To my little princess and her Prince",
+        "you’ll always be my little girl and a forever piece of my heart. Watching you begin this beautiful journey fills me with joy. May you both grow together in love, friendship, happiness and God’s abundant grace.",
+        "Melvin, I’m so happy to be gaining a little brother in you. You’ve already found a special place in our family and in our hearts.”"
+      ],
+      signoff: "Love you both always"
+    },
+    {
+      role: "Groom's Brother",
+      author: "NOEL V JACOB",
+      paragraphs: [
+        "“To my brother and his forever person<br>may your life together be filled with the same love and warmth you bring to all of us. Thank you, chechi, for making him smile the way you do. I am so happy for you both, always.”"
+      ]
+    }
+  ],
+  contacts: ["+91 94963 49999", "+91 94969 98888"],
   rsvp: {
     whatsapp: "919496998888"
   }
@@ -189,9 +209,32 @@ ${fam(W.families[1])}
   <div class="rule line-x r"></div>
 </div></section>
 
+<section class="sec-blush"><div class="wrap" style="max-width:900px">
+  <p class="label r">Heartfelt Wishes</p>
+  <div class="wishes-grid">
+${W.wishes.map(w => `
+    <article class="wish-card r">
+      <div>
+        <p class="wish-role">${w.role}</p>
+        <blockquote class="wish-body">${w.paragraphs.map(p => `<p>${p}</p>`).join('')}</blockquote>
+        ${w.signoff ? `<p class="wish-signoff">${w.signoff}</p>` : ''}
+      </div>
+      <div class="wish-foot">
+        <div class="wish-rule" aria-hidden="true"></div>
+        <p class="wish-author">${w.author}</p>
+      </div>
+    </article>`).join('')}
+  </div>
+</div></section>
+
 <section class="sec-ivory"><div class="wrap">
   <p class="label r">${W.complimentsTitle || 'Sharing Happiness'}</p>
   <div class="comp r">${W.compliments.map(n => `<span>${n}</span>`).join('')}</div>
+</div></section>
+
+<section class="sec-ivory"><div class="wrap">
+  <p class="label r">Contact</p>
+  <div class="contact-list r">${W.contacts.map(num => `<a class="contact-link" href="tel:${num.replace(/\s+/g, '')}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>${num}</span></a>`).join('')}</div>
 </div></section>
 
 <section id="rsvp" class="sec-rose-mist"><div class="wrap">
@@ -362,6 +405,43 @@ function startPetals() {
   requestAnimationFrame(() => host.classList.add('active'));
 }
 
+const scrollCueEl = document.getElementById('scroll-cue');
+let scrollCueDismissed = false;
+let scrollCueShowTimer = null;
+
+function dismissScrollCue() {
+  if (scrollCueDismissed) return;
+  scrollCueDismissed = true;
+  if (scrollCueShowTimer) {
+    clearTimeout(scrollCueShowTimer);
+    scrollCueShowTimer = null;
+  }
+  window.removeEventListener('scroll', onFirstScroll);
+  if (!scrollCueEl || scrollCueEl.hidden) return;
+  scrollCueEl.classList.remove('visible');
+  scrollCueEl.classList.add('gone');
+  scrollCueEl.setAttribute('aria-hidden', 'true');
+  setTimeout(() => {
+    scrollCueEl.hidden = true;
+  }, 480);
+}
+
+function onFirstScroll() {
+  if (window.scrollY > 12) {
+    dismissScrollCue();
+  }
+}
+
+if (scrollCueEl) {
+  scrollCueEl.addEventListener('click', () => {
+    dismissScrollCue();
+    window.scrollBy({
+      top: Math.round(window.innerHeight * 0.72),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    });
+  });
+}
+
 function openInvite() {
   if (opened) return; opened = true;
   document.documentElement.style.overflow = ''; document.body.style.overflow = '';
@@ -370,6 +450,15 @@ function openInvite() {
   document.querySelectorAll('.r').forEach(el => io.observe(el));
   playAudio();
   startPetals();
+  window.addEventListener('scroll', onFirstScroll, { passive: true });
+  scrollCueShowTimer = setTimeout(() => {
+    scrollCueShowTimer = null;
+    if (scrollCueDismissed || window.scrollY > 12 || !scrollCueEl) return;
+    scrollCueEl.hidden = false;
+    requestAnimationFrame(() => {
+      if (!scrollCueDismissed) scrollCueEl.classList.add('visible');
+    });
+  }, 900);
   setTimeout(() => {
     const inames = document.querySelector('.intro-names');
     if (inames) inames.classList.add('in');
