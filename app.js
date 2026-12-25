@@ -65,6 +65,13 @@ const W = {
   compliments: ["Noel Varghese Jacob"],
   wishes: [
     {
+      role: "Groom's Brother",
+      author: "NOEL V JACOB",
+      paragraphs: [
+        "“To my brother and his forever person<br>may your life together be filled with the same love and warmth you bring to all of us. Thank you, chechi, for making him smile the way you do. I am so happy for you both, always.”"
+      ]
+    },
+    {
       role: "Bride's Sister",
       author: "DIYA ELSA THOMAS",
       paragraphs: [
@@ -73,13 +80,6 @@ const W = {
         "Melvin, I’m so happy to be gaining a little brother in you. You’ve already found a special place in our family and in our hearts.”"
       ],
       signoff: "Love you both always"
-    },
-    {
-      role: "Groom's Brother",
-      author: "NOEL V JACOB",
-      paragraphs: [
-        "“To my brother and his forever person<br>may your life together be filled with the same love and warmth you bring to all of us. Thank you, chechi, for making him smile the way you do. I am so happy for you both, always.”"
-      ]
     }
   ],
   contacts: ["+91 94963 49999", "+91 94969 98888"],
